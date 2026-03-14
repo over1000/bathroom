@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Learning - Fixed Mobile</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-rwdImageMaps/1.6/jquery.rwdImageMaps.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; text-align: center; background-color: #ffffff; font-family: sans-serif; }
+        .instruction { background: #333; color: white; padding: 10px; font-size: 14px; position: relative; z-index: 2000; }
+        
+        /* الحاوية يجب أن تكون مضبوطة بدقة */
+        .image-container { 
+            position: relative; 
+            display: inline-block; 
+            margin: 20px auto; 
+            max-width: 100%;
+        }
+
+        img { 
+            max-width: 100%; 
+            height: auto; 
+            display: block; 
+            z-index: 1;
+        }
+
+        /* مربع التركيز المطور */
+        #highlight-box {
+            position: absolute;
+            pointer-events: none;
+            /* استخدام shadow ضخم لتغطية الشاشة */
+            box-shadow: 0 0 0 5000px rgba(0, 0, 0, 0.7); 
+            z-index: 1000;
+            display: none;
+            border: 2px solid #fff;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        /* إخفاء أي زيادة خارج الحاوية لضمان عدم ظهور شريط تمرير */
+        .outer-wrapper { overflow: hidden; position: relative; width: 100%; }
+
+        area { cursor: pointer; outline: none; }
+    </style>
+</head>
+<body>
+
+    <div class="instruction">أنقر على مكبر الصوت او الكلمة لسماع النطق</div>
+
+    <div class="outer-wrapper">
+        <div class="image-container" id="container">
+            <div id="highlight-box"></div>
+            <img src="bathroom.png" usemap="#image-map" id="colorImage">
+            <map name="image-map">
+    <area onclick="speak('hair dryer', this)" coords="92,1337,304,1449" shape="rect">
+    <area onclick="speak('mop', this)" coords="390,1449,480,1554" shape="rect">
+    <area onclick="speak('plunger', this)" coords="278,1589,528,1643" shape="rect">
+    <area onclick="speak('bucket', this)" coords="89,1645,305,1688" shape="rect">
+    <area onclick="speak('iron', this)" coords="666,1603,825,1658" shape="rect">
+    <area onclick="speak('clothes pin', this)" coords="756,1673,1051,1721" shape="rect">
+    <area onclick="speak('sponge mop', this)" coords="410,1691,230,1783" shape="rect">
+    <area onclick="speak('trash bag', this)" coords="925,1728,711,1820" shape="rect">
+    <area onclick="speak('washing machine', this)" coords="1062,1616,1312,1731" shape="rect">
+    <area onclick="speak('soap', this)" coords="534,1464,699,1517" shape="rect">
+    <area onclick="speak('laundry basket', this)" coords="1067,1464,846,1550" shape="rect">
+    <area onclick="speak('duster', this)" coords="831,1240,1066,1297" shape="rect">
+    <area onclick="speak('broom', this)" coords="921,1184,1167,1237" shape="rect">
+    <area onclick="speak('bowl', this)" coords="1004,1129,811,1181" shape="rect">
+    <area onclick="speak('toilet', this)" coords="796,1207,541,1269" shape="rect">
+    <area onclick="speak('ironing board', this)" coords="733,1278,400,1335" shape="rect">
+    <area onclick="speak('sponge', this)" coords="368,1171,117,1232" shape="rect">
+    <area onclick="speak('towel', this)" coords="383,1111,162,1163" shape="rect">
+    <area onclick="speak('toilet brush', this)" coords="402,1029,629,1132" shape="rect">
+    <area onclick="speak('dastpan', this)" coords="925,1084,1174,1127" shape="rect">
+    <area onclick="speak('dastbin', this)" coords="974,963,1237,1027" shape="rect">
+    <area onclick="speak('toilet paper', this)" coords="924,839,1155,953" shape="rect">
+    <area onclick="speak('razor', this)" coords="1114,775,1342,837" shape="rect">
+    <area onclick="speak('bathroom cabinet', this)" coords="1050,655,1340,755" shape="rect">
+    <area onclick="speak('hair brush', this)" coords="1127,560,1347,647" shape="rect">
+    <area onclick="speak('mirror', this)" coords="1036,377,1317,451" shape="rect">
+    <area onclick="speak('bathroom', this)" coords="408,156,1065,241" shape="rect">
+    <area onclick="speak('comb', this)" coords="684,264,881,331" shape="rect">
+    <area onclick="speak('liquid soap', this)" coords="574,245,272,300" shape="rect">
+    <area onclick="speak('shelf', this)" coords="440,320,644,376" shape="rect">
+    <area onclick="speak('shower', this)" coords="408,316,137,379" shape="rect">
+    <area onclick="speak('toothbrush', this)" coords="405,542,101,487" shape="rect">
+    <area onclick="speak('toothpaste', this)" coords="410,643,102,705" shape="rect">
+    <area onclick="speak('bathtub', this)" coords="417,743,133,803" shape="rect">
+    <area onclick="speak('sink', this)" coords="736,617,560,667" shape="rect">
+    <area onclick="speak('faucet', this)" coords="649,562,879,613" shape="rect">
+    <area onclick="speak('seat', this)" coords="545,967,373,1022" shape="rect">
+    <area onclick="speak('lid', this)" coords="468,904,620,959" shape="rect">
+    <area onclick="speak('citern', this)" coords="450,848,663,899" shape="rect">
+    <area onclick="speak('towel rack', this)" coords="408,821,198,913" shape="rect">
+    <area onclick="speak('towel', this)" coords="417,493,571,611" shape="rect">
+</map>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $('#colorImage').rwdImageMaps();
+            
+            document.body.addEventListener('touchstart', function() {
+                window.speechSynthesis.getVoices();
+            }, {once: true});
+        });
+
+        function speak(word, element) {
+            window.speechSynthesis.cancel();
+            var msg = new SpeechSynthesisUtterance(word);
+            msg.lang = 'en-US';
+            msg.rate = 0.9;
+
+            msg.onend = function() {
+                document.getElementById('highlight-box').style.display = 'none';
+            };
+            
+            window.speechSynthesis.speak(msg);
+
+            // استدعاء وظيفة التظليل مع تأخير بسيط لضمان دقة الحسابات على الموبايل
+            setTimeout(function() {
+                showHighlight(element);
+            }, 10);
+        }
+
+        function showHighlight(areaElement) {
+            var img = document.getElementById('colorImage');
+            var highlight = document.getElementById('highlight-box');
+            
+            // قراءة الإحداثيات الحالية (التي تم تعديلها بواسطة مكتبة rwdImageMaps)
+            var currentCoords = areaElement.coords.split(',');
+            var xCoords = [], yCoords = [];
+
+            for (var i = 0; i < currentCoords.length; i += 2) {
+                xCoords.push(parseFloat(currentCoords[i]));
+                yCoords.push(parseFloat(currentCoords[i+1]));
+            }
+
+            var minX = Math.min(...xCoords);
+            var maxX = Math.max(...xCoords);
+            var minY = Math.min(...yCoords);
+            var maxY = Math.max(...yCoords);
+
+            // تحديد الموقع بدقة متناهية بالنسبة للحاوية
+            highlight.style.left = minX + "px";
+            highlight.style.top = minY + "px";
+            highlight.style.width = (maxX - minX) + "px";
+            highlight.style.height = (maxY - minY) + "px";
+            
+            highlight.style.display = "block";
+        }
+    </script>
+</body>
+</html>
